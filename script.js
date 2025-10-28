@@ -15,8 +15,24 @@
   })
 
   cw1.addEventListener("click", function () {
-    //TODO
-  })
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(posts => {
+        console.log(posts);
+
+        let html = '<ul>';
+        posts.forEach(post => {
+          html += `<li><strong>${post.title}</strong><br>${post.body}</li>`;
+        });
+        html += '</ul>';
+
+        answer.innerHTML = html;
+      })
+      .catch(err => {
+        console.error(err);
+        answer.innerHTML = '<p>Błąd podczas pobierania danych.</p>';
+      });
+  });
 
   cw2.addEventListener("click", function () {
     //TODO
