@@ -39,8 +39,27 @@
   });
 
   cw2.addEventListener("click", function () {
-    //TODO
-  })
+    answer.innerHTML = "<p><em>Loading single post...</em></p>";
+
+    fetch('https://jsonplaceholder.typicode.com/posts/1')
+      .then(response => response.json())
+      .then(post => {
+        console.log(post);
+
+        let html = `
+          <div style="border:1px solid #ccc; padding:10px; border-radius:8px; max-width:600px;">
+            <h3>${post.title}</h3>
+            <p>${post.body}</p>
+          </div>
+        `;
+
+        answer.innerHTML = html;
+      })
+      .catch(err => {
+        console.error(err);
+        answer.innerHTML = '<p style="color:red;">Nie udało się pobrać posta.</p>';
+      });
+  });
 
   cw3.addEventListener("click", function () {
     //TODO
