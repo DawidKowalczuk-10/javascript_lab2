@@ -15,9 +15,12 @@
   })
 
   cw1.addEventListener("click", function () {
+    answer.innerHTML = "<>Loading...</p>"
+    
     fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
       .then(posts => {
+        setTimeout(() => {
         console.log(posts);
 
         let html = '<ul>';
@@ -27,6 +30,7 @@
         html += '</ul>';
 
         answer.innerHTML = html;
+      }, 1500);
       })
       .catch(err => {
         console.error(err);
