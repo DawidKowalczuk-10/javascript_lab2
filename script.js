@@ -62,7 +62,30 @@
   });
 
   cw3.addEventListener("click", function () {
-    //TODO
-  })
+    answer.innerHTML = "<p><em>Processing...</em></p>";
+
+    const newPost = {
+      title: 'Nowy post testowy',
+      body: 'To jest przykładowa treść POST.',
+      userId: 1
+    };
+
+    fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8'
+      },
+      body: JSON.stringify(newPost)
+    })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Odpowiedź serwera:', data);
+        answer.innerHTML = `<p>Dodano nowy post o ID = <strong>${data.id}</strong></p>`;
+      })
+      .catch(err => {
+        console.error(err);
+        answer.innerHTML = '<p style="color:red;">Nie udało się dodać posta.</p>';
+      });
+  });
 
 })();
